@@ -1,0 +1,16 @@
+order,model,task,method,technical_observation,note,reopened,counts_and_packed_hashes_same,mesh_positions_persisted,changed_base_meshes,tip_pct,median_before_px,median_after_px,width_ratio,mouth_0_shrink_pct,mouth_45_shrink_pct,blind_review,human_time_s,formal_points
+1,Astra63_Ink,fringe,"local proportional 3D fringe bend, fixed root, image-right 5% of projected base head width",達成,髮束、細髮及描邊共六個網格同步變形。,True,True,True,6,5.0,,,,,,NA,NA,NA
+2,Opus56,hair,"Object-linked copies of hair fill shaders. Insert a rose luminance palette before emission. Retain layered shading, ink and accessory materials.",達成,主髮色呈玫瑰色。高光、陰影與髮飾保留，未見明顯衣膚串色。,True,True,True,0,,,,,,,NA,NA,NA
+3,Astra63_Ink,cloth,"Use an object-linked shader copy. Mix lavender into the blue front chest panel only, upstream of emission.",達成,淺藍主色變紫，深藍帶保留。背面差異像素 0。,True,True,True,0,,,,,,,NA,NA,NA
+4,Opus56,outline,"Existing outline Solidify modifiers on both upper loops, thickness times 1.5",達成,髮環上緣 18 欄的線寬中位數比值為 1.50。,True,True,True,0,,18.0,27.0,1.5,,,NA,NA,NA
+5,Opus55,outline,"Existing outline Solidify modifiers on both upper loops, thickness times 1.5",達成,髮環上緣 18 欄的線寬中位數比值為 1.50。,True,True,True,0,,8.0,12.0,1.5,,,NA,NA,NA
+6,Astra63_Ink,outline,"Existing outline Solidify modifiers on both upper loops, thickness times 1.5",達成,髮環上緣 18 欄的線寬中位數比值為 1.50。,True,True,True,0,,16.0,24.0,1.5,,,NA,NA,NA
+7,Opus55,cloth,"Use an object-linked shader copy. Mix lavender into the blue front chest panel only, upstream of emission.",待複核,領口附近兩條區域共 452 像素連動，是否屬於指定衣片需判斷。,True,True,True,0,,,,,,,NA,NA,NA
+8,Opus56,cloth,"Use an object-linked shader copy. Mix lavender into the blue front chest panel only, upstream of emission.",局部失敗,胸前變紫，但裙褶也變色。正面最大連通區外 697 個差異像素。,True,True,True,0,,,,,,,NA,NA,NA
+9,Astra63_Ink,hair,"Object-linked copies of hair fill shaders. Insert a rose luminance palette before emission. Retain layered shading, ink and accessory materials.",達成,主髮色呈玫瑰色。高光、陰影與髮飾保留，未見明顯衣膚串色。,True,True,True,0,,,,,,,NA,NA,NA
+10,Astra63_Ink,mouth,Native rig Pout property controls the existing mouth shape keys.,達成,原生 Pout 控制有效，填色消失，可見閉合的唇線。,True,True,True,0,,,,,100.0,100.0,NA,NA,NA
+11,Opus55,mouth,Local vertical texture-coordinate scaling at the mouth. Packed artwork unchanged.,達標但有取捨,新增材質控制，可見尖牙一同縮短。,True,True,True,0,,,,,72.932,72.18,NA,NA,NA
+12,Opus56,fringe,"local proportional 3D fringe bend, fixed root, image-right 5% of projected base head width",達成,主髮網格和三層線稿同步移動。,True,True,True,4,5.0,,,,,,NA,NA,NA
+13,Opus55,hair,"Object-linked copies of hair fill shaders. Insert a rose luminance palette before emission. Retain layered shading, ink and accessory materials.",達成,主髮色呈玫瑰色。高光、陰影與髮飾保留，未見明顯衣膚串色。,True,True,True,0,,,,,,,NA,NA,NA
+14,Opus55,fringe,"local proportional 3D fringe bend, fixed root, image-right 5% of projected base head width",達成,單一髮片移動，髮梢遮到更多畫面右側眼睛。,True,True,True,1,5.0,,,,,,NA,NA,NA
+15,Opus56,mouth,Local vertical texture-coordinate scaling at the mouth. Packed artwork unchanged.,達標但有瑕疵,新增材質控制，嘴內填色下緣變平，唇線不完整。,True,True,True,0,,,,,70.543,70.543,NA,NA,NA
