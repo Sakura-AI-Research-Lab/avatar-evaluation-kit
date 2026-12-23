@@ -1,0 +1,4 @@
+run_id,order,system,exact_model_id,agent_host,start_utc,end_utc,elapsed_seconds,delivery_state,blend_sha256,opens_and_renders,total_score,unmet_conditions,notes
+T1,1,Astra 6.3,,,,,,,,,,,
+T2,2,Opus 5.5,,,,,,,,,,,
+T3,3,Opus 5.6,,,,,,,,,,,
