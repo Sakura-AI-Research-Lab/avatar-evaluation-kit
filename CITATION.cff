@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this kit or the TOON-01 protocol, please cite it as follows.
+title: Sakura AI Research Lab Avatar Evaluation Kit
+type: software
+authors:
+  - name: Sakura AI Research Lab
+    website: https://sakura-ai-research-lab.github.io/
+repository-code: https://github.com/Sakura-AI-Research-Lab/avatar-evaluation-kit
+url: https://sakura-ai-research-lab.github.io/
+license: MIT
