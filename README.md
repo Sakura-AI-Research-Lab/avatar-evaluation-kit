@@ -1,12 +1,20 @@
 # Sakura AI Research Lab · Avatar evaluation kit
 
-Evaluate a single frozen 3D character with one front drawing, or compare two versions after a revision. The kit measures silhouette overlap and can summarize a human review. All demos are synthetic. No real character or model has been evaluated here.
+Evaluate a single frozen 3D character with one front drawing, or compare two versions after a revision. The kit measures silhouette overlap and can summarize a human review. The bundled demos are synthetic. The case study below uses archived Blender models.
 
 [單張原畫研究方案 · TOON-01](studies/toon-01/PROTOCOL.md) · [人工盲評表](review-template.csv) · [實驗紀錄](RUN_LOG.md) · [原版雙版本方案](PROTOCOL.md) · [研究室網站](https://sakura-ai-research-lab.github.io/) · [下載含範例的 ZIP](https://github.com/Sakura-AI-Research-Lab/avatar-evaluation-kit/raw/refs/heads/main/Sakura_Avatar_Kit.zip)
 
 [Full TOON-01 protocol in English](studies/toon-01/PROTOCOL.en.md) · [English review sheet](review-template.en.csv) · [English guide](#single-final-asset--english-guide) · [MIT License](LICENSE)
 
 **TOON-01** compares three AI modeling workflows using the same front drawing, prompt and two-hour limit. The original first-versus-revised experiment is a separate secondary study.
+
+## [Research 001 · 一張原畫，三份 Blender 模型](studies/toon-01/reports/001)
+
+[繁體中文](https://sakura-ai-research-lab.github.io/reports/001/) · [English](https://sakura-ai-research-lab.github.io/reports/001/#en) · [PDFs and CSVs](studies/toon-01/reports/001)
+
+角色 668 的三份歷史成品都能保存五項修改。Opus 5.6 的正面角色輪廓最接近原畫（IoU 98.24%），但縮嘴時唇線被截平，胸前改色也影響了裙褶。這項回顧研究不計入 TOON-01 正式測試。
+
+All 15 scripted edits persisted. Opus 5.6 had the highest front silhouette IoU (98.24%), but its mouth and clothing edits affected the lower lip line and skirt pleats. This single-character retrospective is separate from the planned TOON-01 trial.
 
 ## 繁體中文快速開始
 
