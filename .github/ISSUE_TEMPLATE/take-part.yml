@@ -1,0 +1,36 @@
+name: 參與 TOON-01 · Take part in TOON-01
+description: 報名評審、Blender 操作者或提供原創角色 · Reviewers, Blender operators and original characters
+title: "[TOON-01] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        謝謝你的興趣。這個 issue 是公開的，請不要填電話、信箱、本名或其他個人資料。
+
+        Thanks for your interest. This issue is public. Please leave out your phone number, email address, legal name and other personal details.
+  - type: dropdown
+    id: role
+    attributes:
+      label: 你想怎麼參與？ · How would you like to help?
+      multiple: true
+      options:
+        - 評審 · Blind reviewer
+        - Blender 操作者 · Blender operator
+        - 提供原創角色 · Artist with an original character
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: 相關經驗 · Relevant experience
+      description: 幾句話就好，例如畫圖、看動漫或使用 Blender 的經驗。 A few sentences about drawing, anime or Blender are enough.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 請確認 · Please confirm
+      options:
+        - label: 我知道這是先導研究，開始日期還沒決定。 I understand this is a pilot and its start date is not set.
+          required: true
+        - label: 如果我提供角色，我擁有它的權利，或已取得畫師明確同意。 If I offer a character, I own the rights or have the artist's explicit permission.
