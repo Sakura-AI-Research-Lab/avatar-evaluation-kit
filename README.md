@@ -2,7 +2,7 @@
 
 Evaluate a single frozen 3D character with one front drawing, or compare two versions after a revision. The kit measures silhouette overlap and can summarize a human review. All demos are synthetic. No real character or model has been evaluated here.
 
-[單張原畫研究方案 · TOON-01](studies/toon-01/PROTOCOL.md) · [人工盲評表](review-template.csv) · [實驗紀錄](RUN_LOG.md) · [原版雙版本方案](PROTOCOL.md) · [研究室網站](https://sakura-ai-research-lab.heapedmusic6.chatgpt.site/) · [下載含範例的 ZIP](https://github.com/Sakura-AI-Research-Lab/avatar-evaluation-kit/raw/refs/heads/main/Sakura_Avatar_Kit.zip)
+[單張原畫研究方案 · TOON-01](studies/toon-01/PROTOCOL.md) · [人工盲評表](review-template.csv) · [實驗紀錄](RUN_LOG.md) · [原版雙版本方案](PROTOCOL.md) · [研究室網站](https://sakura-ai-research-lab.github.io/) · [下載含範例的 ZIP](https://github.com/Sakura-AI-Research-Lab/avatar-evaluation-kit/raw/refs/heads/main/Sakura_Avatar_Kit.zip)
 
 ## 繁體中文快速開始
 
