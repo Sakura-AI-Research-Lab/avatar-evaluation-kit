@@ -1,0 +1,2 @@
+# Optional reader for PNG masks. PGM scoring uses only the standard library.
+Pillow>=10.0
