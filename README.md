@@ -4,6 +4,10 @@ Evaluate a single frozen 3D character with one front drawing, or compare two ver
 
 [單張原畫研究方案 · TOON-01](studies/toon-01/PROTOCOL.md) · [人工盲評表](review-template.csv) · [實驗紀錄](RUN_LOG.md) · [原版雙版本方案](PROTOCOL.md) · [研究室網站](https://sakura-ai-research-lab.github.io/) · [下載含範例的 ZIP](https://github.com/Sakura-AI-Research-Lab/avatar-evaluation-kit/raw/refs/heads/main/Sakura_Avatar_Kit.zip)
 
+[Full TOON-01 protocol in English](studies/toon-01/PROTOCOL.en.md) · [English review sheet](review-template.en.csv) · [English guide](#single-final-asset--english-guide) · [MIT License](LICENSE)
+
+**TOON-01** compares three AI modeling workflows using the same front drawing, prompt and two-hour limit. The original first-versus-revised experiment is a separate secondary study.
+
 ## 繁體中文快速開始
 
 ### 一張正面原畫，一份成品
@@ -63,7 +67,7 @@ For held-out artist references, add `reference/side.png` and/or `reference/back.
 
 Use `--single --front-only` for a limited front-pair diagnostic. This omits all other views and cannot establish cross-view consistency. An asset with missing required outputs must still be recorded as incomplete in the study. Do not substitute the diagnostic for a failed submission.
 
-For manual review, copy `review-template.csv` once per asset and reviewer. Use the same anonymous IDs on every row. Record `pass` or `fail` and an evidence reference per check. Leave pending decisions blank. Save as UTF-8 and run `python3 review.py votes.csv`. Incomplete categories and totals stay NA. Resolve disagreements separately and verify the actual 3D project before any qualification decision. IoU is only a diagnostic.
+For manual review, make a copy of [review-template.en.csv](review-template.en.csv) for each asset and reviewer. The Traditional Chinese [review-template.csv](review-template.csv) uses the same scoring rules. Keep the original template files beside `review.py`. Use one language per sheet and preserve all 30 criteria. Use the same anonymous IDs on every row. Record `pass` or `fail` and an evidence reference per check. Leave pending decisions blank. Save as UTF-8 and run `python3 review.py votes.csv`. Incomplete categories and totals stay NA. Resolve disagreements separately and verify the actual 3D project before any qualification decision. IoU is only a diagnostic.
 
 ## 原版雙版本比較 · Paired study
 
@@ -131,3 +135,10 @@ python3 score.py run01 -o summary.csv
 The CSV contains one row per character and metric. `change` equals revised minus first, calculated before rounding. A higher silhouette intersection over union (IoU) indicates closer alignment. IoU equals the number of foreground pixels shared by both masks divided by the number present in either mask. It ranges from 0 to 1. Lower clipping rates and fewer cleanup minutes are preferable. Rates are percentages, and rate changes are percentage points.
 
 A good silhouette can hide poor topology, weak skinning or inaccurate textures. Review the turntable and the animation together with these scores. Keep a record of the reference license, model settings, prompt, revision instructions, Blender and Unity versions, camera setup, clip, reviewer and acceptance criteria with each run. Keep source art private unless you have permission to share it.
+
+
+## License · 授權
+
+The evaluation kit, its documentation, review templates and synthetic fixtures are available under the [MIT License](LICENSE). Keep the copyright and permission notices with copies or substantial portions. The license does not cover external artwork, submitted models, renders or third-party dependencies.
+
+評測工具、使用文件、盲評表與合成測試資料採用 [MIT 授權](LICENSE)。散布副本或實質部分時，請保留版權與授權聲明。外部原畫、受測模型、渲染圖及第三方相依套件各有其授權範圍。

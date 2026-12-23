@@ -8,13 +8,14 @@ WEIGHTS = {"expression": 15, "hair": 15, "color": 10, "outline": 10,
 FIELDS = ("asset_id", "reviewer_id", "category", "check_id", "criterion",
           "decision", "evidence", "notes")
 TEMPLATE = Path(__file__).with_name("review-template.csv")
+EN_TEMPLATE = TEMPLATE.with_name("review-template.en.csv")
 
 
 def read_sheet(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         if tuple(reader.fieldnames or ()) != FIELDS:
-            raise ValueError("Expected the header from review-template.csv")
+            raise ValueError("Expected the header from a bundled review template")
         for row in reader:
             if None in row or None in row.values():
                 raise ValueError(f"Wrong column count at line {reader.line_num}")
@@ -23,14 +24,25 @@ def read_sheet(path):
 
 def summarize(path):
     """A blank vote is pending. Only complete groups of five earn a subtotal."""
-    checks = {(r["category"], r["check_id"]): r["criterion"] for r in read_sheet(TEMPLATE)}
-    if set(checks) != {(c, str(n)) for c in WEIGHTS for n in range(1, 6)}:
-        raise ValueError("Incomplete review template")
+    keys = {(c, str(n)) for c in WEIGHTS for n in range(1, 6)}
+    # Preserve compatibility with older copies that ship only the Chinese sheet.
+    templates = []
+    for source in (TEMPLATE, EN_TEMPLATE):
+        if not source.is_file():
+            continue
+        records = list(read_sheet(source))
+        checks = {(r["category"], r["check_id"]): r["criterion"] for r in records}
+        if set(checks) != keys or len(records) != len(keys) or not all(checks.values()):
+            raise ValueError(f"Incomplete review template {source.name}")
+        templates.append(checks)
+    if not templates:
+        raise ValueError("Keep a bundled review template next to review.py")
     identities = set()
     votes = {}
     for row in read_sheet(path):
         key = (row["category"], row["check_id"])
-        if key in votes or key not in checks or row["criterion"] != checks[key]:
+        templates = [t for t in templates if t.get(key) == row["criterion"]]
+        if key in votes or not templates:
             raise ValueError(f"Duplicate, unknown or altered check {key}")
         identities.add((row["asset_id"], row["reviewer_id"]))
         vote = row["decision"].lower()
@@ -39,7 +51,7 @@ def summarize(path):
         if vote and not row["evidence"]:
             raise ValueError(f"Provide evidence for {key}")
         votes[key] = vote
-    if votes.keys() != checks.keys():
+    if votes.keys() != keys:
         raise ValueError("Keep all 30 rows. Leave pending decisions blank.")
     if len(identities) != 1 or not all(next(iter(identities))):
         raise ValueError("Use one nonempty asset_id and reviewer_id throughout this sheet")
@@ -67,7 +79,7 @@ def summarize(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("sheet", type=Path, help="Filled copy of review-template.csv")
+    parser.add_argument("sheet", type=Path, help="Filled copy of review-template.en.csv or review-template.csv")
     args = parser.parse_args()
     try:
         scores, total, unmet = summarize(args.sheet)

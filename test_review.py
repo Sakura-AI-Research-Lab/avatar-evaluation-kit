@@ -23,6 +23,25 @@ class ReviewTest(unittest.TestCase):
             writer.writerows(self.rows)
         return review.summarize(self.sheet)
 
+    def test_english_template_matches_chinese_scoring(self):
+        reference = self.evaluate()
+        en = list(review.read_sheet(review.EN_TEMPLATE))
+        self.assertEqual(len(en), 30)
+        for zh, row in zip(self.rows, en):
+            self.assertEqual((zh["category"], zh["check_id"]), (row["category"], row["check_id"]))
+            self.assertNotEqual(zh["criterion"], row["criterion"])
+            zh["criterion"] = row["criterion"]
+        self.assertEqual(self.evaluate(), reference)
+        self.test_protocol_example()
+
+    def test_mixed_or_edited_criteria(self):
+        self.rows[1]["criterion"] = list(review.read_sheet(review.EN_TEMPLATE))[1]["criterion"]
+        with self.assertRaises(ValueError):
+            self.evaluate()
+        self.rows[1]["criterion"] += " changed"
+        with self.assertRaises(ValueError):
+            self.evaluate()
+
     def test_full(self):
         scores, total, unmet = self.evaluate()
         self.assertEqual((scores["front"], total, unmet), (50, 100, []))
